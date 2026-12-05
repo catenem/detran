@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Detran - Questoes</title>
+</head>
+
+<body>
+    <header>
+        <div><img src="logo.png" alt="Detran - logo" srcset=""></div>
+    </header>
+    <main>
+        <section class="box-1 beginner questions">
+            <div>
+                <!-- TELA DO QUIZ -->
+                <div id="quiz-screen">
+                    <div class="header">
+                        <div>
+                            <span id="progress">Carregando...</span>
+                            <span id="difficulty" class="badge"></span>
+                        </div>
+                        <h2 id="module-title">Buscando questões...</h2>
+                    </div>
+                    <div id="question-text" class="question-text">
+                        <h1>Aguarde, baixando questões do repositório...</h1>
+                    </div>
+                    <div id="options" class="options"></div>
+                </div>
+
+                <!-- TELA DE RESULTADOS (GABARITO) -->
+                <div id="result-screen" style="display: none;">
+                    <div class="header">
+                        <h2 id="score-title">Gabarito Completo</h2>
+                    </div>
+                    <div id="results-container" style="margin-top: 20px;"></div>
+                    <button onclick="window.location.href='index.html'" class="btn" style="margin-top: 30px; width: 100%; padding: 15px; background: var(--primary, #1C274C); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1.1em;">
+                        Voltar para o Início
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // COLOQUE SEU LINK RAW DO GITHUB AQUI
+        const GITHUB_JSON_URL = 'https://raw.githubusercontent.com/catenem/detran/2d0fbb030e4163c5b2e17ae114fa5d7fdaeeceab/questoes_formatadas.json';
+
+        let questoesAtuais = [];
+        let indiceAtual = 0;
+        let respostasUsuario = [];
+
+        async function iniciarQuiz() {
+            // Pega a escolha salva nas páginas anteriores
+            const moduloSelecionado = localStorage.getItem('moduloSelecionado') || 'Todos';
+
+            try {
+                const resposta = await fetch(GITHUB_JSON_URL);
+                if (!resposta.ok) throw new Error("Erro no download");
+                
+                const bancoCompleto = await resposta.json();
+
+                // Filtra as questões com base na escolha
+                if (moduloSelecionado === 'Todos') {
+                    questoesAtuais = bancoCompleto;
+                } else {
+                    questoesAtuais = bancoCompleto.filter(q => q.modulo === moduloSelecionado);
+                }
+
+                if (questoesAtuais.length === 0) {
+                    document.getElementById('question-text').innerHTML = `<h1>Nenhuma questão encontrada para: ${moduloSelecionado}</h1>`;
+                    return;
+                }
+
+                carregarQuestao();
+
+            } catch (erro) {
+                document.getElementById('question-text').innerHTML = "<h1>Erro ao baixar o arquivo. Verifique o Github.</h1>";
+                console.error(erro);
+            }
+        }
+
+        function embaralhar(array) {
+            let arrayCopia = [...array];
+            for (let i = arrayCopia.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arrayCopia[i], arrayCopia[j]] = [arrayCopia[j], arrayCopia[i]];
+            }
+            return arrayCopia;
+        }
+
+        function carregarQuestao() {
+            const questao = questoesAtuais[indiceAtual];
+            
+            // Atualiza Header
+            document.getElementById('progress').innerText = `Questão ${indiceAtual + 1} de ${questoesAtuais.length}`;
+            
+            // Dificuldade com as classes do seu CSS
+            const nivelCSS = questao.nivel.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            document.getElementById('difficulty').innerHTML = `<p class="${nivelCSS}">${questao.nivel}</p>`;
+            
+            // Atualiza o Título do Módulo
+            document.getElementById('module-title').innerText = questao.modulo;
+
+            // Atualiza a Pergunta
+            document.getElementById('question-text').innerHTML = `<h1>${questao.numero}. ${questao.pergunta}</h1>`;
+
+            // Embaralha alternativas
+            let alternativas = [...questao.respostas_incorretas, questao.resposta_correta];
+            alternativas = embaralhar(alternativas);
+
+            // Renderiza opções
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+
+            alternativas.forEach(textoAlternativa => {
+                const btn = document.createElement('button');
+                btn.className = 'option'; // Usando sua classe do CSS
+                btn.innerText = textoAlternativa;
+                btn.onclick = () => registrarResposta(textoAlternativa, questao.resposta_correta);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function registrarResposta(respostaSelecionada, respostaCorreta) {
+            respostasUsuario.push({
+                questao: questoesAtuais[indiceAtual],
+                selecionada: respostaSelecionada,
+                correta: respostaCorreta,
+                acertou: respostaSelecionada === respostaCorreta
+            });
+
+            indiceAtual++;
+            if (indiceAtual < questoesAtuais.length) {
+                carregarQuestao();
+            } else {
+                mostrarGabarito();
+            }
+        }
+
+        function mostrarGabarito() {
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+
+            const containerResultados = document.getElementById('results-container');
+            let acertos = 0;
+
+            respostasUsuario.forEach((item) => {
+                if (item.acertou) acertos++;
+
+                const div = document.createElement('div');
+
+                let html = `<h3>${item.questao.numero}. ${item.questao.pergunta}</h3>`;
+
+                // Resposta do usuário
+                const corUser = item.acertou ? 'green' : 'red';
+                const iconeUser = item.acertou ? '✓' : '✗';
+                html += `<p style="color: ${corUser};"><strong>Sua resposta:</strong> ${iconeUser} ${item.selecionada}</p>`;
+
+                // Resposta correta (se errou)
+                if (!item.acertou) {
+                    html += `<p style="color: green; margin-bottom: 5px;"><strong>Correta:</strong> ✓ ${item.correta}</p>`;
+                }
+
+                // Comentário
+                if (item.questao.comentario) {
+                    html += `<div><strong>Comentário:</strong> ${item.questao.comentario}</div>`;
+                }
+
+                div.innerHTML = html;
+                containerResultados.appendChild(div);
+            });
+
+            document.getElementById('score-title').innerText = `Gabarito Completo - Você acertou ${acertos} de ${questoesAtuais.length}`;
+        }
+
+        // Inicia tudo ao carregar a página
+        iniciarQuiz();
+    </script>
+</body>
+
+</html>
