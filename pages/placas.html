@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <title>Detran - Placas</title>
+</head>
+
+<body>
+    <header>
+        <div><a href="../index.html"><img src="../assets/img/logo.png" alt="Detran - logo"></a></div>
+    </header>
+    <main>
+        <!-- ESCOLHA DA CATEGORIA -->
+        <section class="box-1 beginner" id="start-screen">
+            <div>
+                <h1>Escolha uma categoria de placas</h1>
+                <div>
+                    <button class="btn-module" data-categoria="Todas">
+                        <p>Todas as placas</p>
+                    </button>
+                    <button class="btn-module" data-categoria="Regulamentação">
+                        <p>Regulamentação</p>
+                    </button>
+                    <button class="btn-module" data-categoria="Advertência">
+                        <p>Advertência</p>
+                    </button>
+                    <button class="btn-module" data-categoria="Serviços auxiliares">
+                        <p>Serviços auxiliares</p>
+                    </button>
+                    <button class="btn-module" data-categoria="Marcas viárias">
+                        <p>Marcas viárias</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ E GABARITO -->
+        <section class="box-1 beginner questions" id="play-screen" hidden>
+            <div class="nav-quiz go-back">
+                
+                <button onclick="sair('placas.html')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" fill="#ffffff" stroke="#ffffff" color="rgb(255, 255, 255)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M449.4336 895.7952c-13.1072 0-26.2144-5.0176-36.2496-14.9504L80.6912 548.2496a51.23072 51.23072 0 0 1 0-72.3968 51.23072 51.23072 0 0 1 72.3968 0l332.5952 332.5952a51.23072 51.23072 0 0 1 0 72.3968 50.9952 50.9952 0 0 1-36.2496 14.9504zM116.8384 563.2c-13.1072 0-26.2144-5.0176-36.2496-14.9504a51.23072 51.23072 0 0 1 0-72.3968l332.5952-332.5952a51.23072 51.23072 0 0 1 72.3968 0 51.23072 51.23072 0 0 1 0 72.3968L153.088 548.2496A50.9952 50.9952 0 0 1 116.8384 563.2zM907.1616 563.2H116.8384c-28.2624 0-51.2-22.9376-51.2-51.2s22.9376-51.2 51.2-51.2h790.3232c28.2624 0 51.2 22.9376 51.2 51.2s-22.9376 51.2-51.2 51.2z"></path></g></svg>
+                    Voltar
+                </button>
+            </div>
+            <div>
+                <div id="quiz-screen">
+                    <div class="header">
+                        <div>
+                            <span id="progress"></span>
+                            <span id="timer"></span>
+                        </div>
+                        <h2 id="module-title"></h2>
+                    </div>
+                    <div id="question-text" class="question-text">
+                        <h1>O que significa esta imagem?</h1>
+                        <img id="placa" class="placa" alt="Placa da questão">
+                        <p id="aviso" class="aviso" hidden></p>
+                    </div>
+                    <div id="options" class="options"></div>
+                </div>
+
+                <div id="result-screen" style="display: none;">
+                    <div class="header">
+                        <h2 id="score-title">Gabarito Completo</h2>
+                    </div>
+                    <div id="results-container" style="margin-top: 20px;"></div>
+                    <button onclick="window.location.href='../index.html'" class="btn" style="margin-top: 30px; width: 100%; padding: 15px; background: var(--primary, #1C274C); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1.1em;">
+                        Voltar para o Início
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../assets/js/placas-dados.js"></script>
+    <script src="../assets/js/placas.js"></script>
+</body>
+
+</html>
