@@ -1,12 +1,12 @@
-// Cópia local e, como reserva, o link raw do GitHub
+
 const LOCAL_JSON_URL = '../data/questoes_formatadas.json';
-const GITHUB_JSON_URL = 'https://raw.githubusercontent.com/catenem/detran/refs/heads/main/questoes_formatadas.json';
+const GITHUB_JSON_URL = 'https://raw.githubusercontent.com/catenem/detran/refs/heads/main/data/questoes_formatadas.json';
 
 let questoesAtuais = [];
 let indiceAtual = 0;
 let respostasUsuario = [];
 
-// ===== CRONÔMETRO =====
+
 const SEGUNDOS_POR_QUESTAO = 60; // altere aqui o tempo
 let relogio = null;
 
@@ -33,14 +33,13 @@ function sair(destino) {
     }
 }
 
-// Volta para os módulos ou, se veio direto da tela inicial, para o início
+
 function voltar() {
     const veioDosModulos = (localStorage.getItem('moduloSelecionado') || '').startsWith('MÓDULO');
     sair(veioDosModulos ? 'beginner.html' : '../index.html');
 }
 
 async function iniciarQuiz() {
-    // Pega a escolha salva nas páginas anteriores
     const moduloSelecionado = localStorage.getItem('moduloSelecionado') || 'Todos';
 
     try {
@@ -50,7 +49,6 @@ async function iniciarQuiz() {
         
         const bancoCompleto = await resposta.json();
 
-        // Filtra as questões com base na escolha
         if (moduloSelecionado === 'Todos') {
             questoesAtuais = bancoCompleto;
         } else {
@@ -83,24 +81,18 @@ function embaralhar(array) {
 function carregarQuestao() {
     const questao = questoesAtuais[indiceAtual];
     
-    // Atualiza Header
     document.getElementById('progress').innerText = `Questão ${indiceAtual + 1} de ${questoesAtuais.length}`;
     
-    // Dificuldade com as classes do seu CSS
     const nivelCSS = questao.nivel.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     document.getElementById('difficulty').innerHTML = `<p class="${nivelCSS}">${questao.nivel}</p>`;
     
-    // Atualiza o Título do Módulo
     document.getElementById('module-title').innerText = questao.modulo;
 
-    // Atualiza a Pergunta
     document.getElementById('question-text').innerHTML = `<h1>${questao.numero}. ${questao.pergunta}</h1>`;
 
-    // Embaralha alternativas
     let alternativas = [...questao.respostas_incorretas, questao.resposta_correta];
     alternativas = embaralhar(alternativas);
 
-    // Renderiza opções
     const optionsContainer = document.getElementById('options');
     optionsContainer.innerHTML = '';
 
@@ -144,17 +136,14 @@ function mostrarGabarito() {
 
         let html = `<h3>${item.questao.numero}. ${item.questao.pergunta}</h3>`;
 
-        // Resposta do usuário
         const corUser = item.acertou ? 'green' : 'red';
         const iconeUser = item.acertou ? '✓' : '✗';
         html += `<p style="color: ${corUser};"><strong>Sua resposta:</strong> ${iconeUser} ${item.selecionada}</p>`;
 
-        // Resposta correta (se errou)
         if (!item.acertou) {
             html += `<p style="color: green; margin-bottom: 5px;"><strong>Correta:</strong> ✓ ${item.correta}</p>`;
         }
 
-        // Comentário
         if (item.questao.comentario) {
             html += `<div><strong>Comentário:</strong> ${item.questao.comentario}</div>`;
         }
@@ -166,5 +155,4 @@ function mostrarGabarito() {
     document.getElementById('score-title').innerText = `Gabarito Completo - Você acertou ${acertos} de ${questoesAtuais.length}`;
 }
 
-// Inicia tudo ao carregar a página
 iniciarQuiz();

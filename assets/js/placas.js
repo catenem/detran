@@ -8,32 +8,32 @@ let respostas = [];
 const $ = id => document.getElementById(id);
 const caminho = placa => PASTA + encodeURIComponent(placa.arquivo);
 
-// ===== CRONÔMETRO =====
-        const SEGUNDOS_POR_QUESTAO = 60; // altere aqui o tempo
-        let relogio = null;
 
-        function iniciarTempo(totalQuestoes) {
-            const fim = Date.now() + totalQuestoes * SEGUNDOS_POR_QUESTAO * 1000;
-            const atualizar = () => {
-                const s = Math.max(0, Math.ceil((fim - Date.now()) / 1000));
-                const h = Math.floor(s / 3600);
-                const mm = String(Math.floor(s / 60) % 60).padStart(2, '0');
-                const ss = String(s % 60).padStart(2, '0');
-                document.getElementById('timer').innerText = `⏱ ${h ? h + ':' : ''}${mm}:${ss}`;
-                if (s === 0) {
-                    mostrarGabarito();
-                    document.getElementById('score-title').innerText += ' (tempo esgotado)';
-                }
-            };
-            relogio = setInterval(atualizar, 500);
-            atualizar();
-        }
+const SEGUNDOS_POR_QUESTAO = 60;
+let relogio = null;
 
-        function sair(destino) {
-            if (1) {
-                window.location.href = destino;
-            }
+function iniciarTempo(totalQuestoes) {
+    const fim = Date.now() + totalQuestoes * SEGUNDOS_POR_QUESTAO * 1000;
+    const atualizar = () => {
+        const s = Math.max(0, Math.ceil((fim - Date.now()) / 1000));
+        const h = Math.floor(s / 3600);
+        const mm = String(Math.floor(s / 60) % 60).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        document.getElementById('timer').innerText = `⏱ ${h ? h + ':' : ''}${mm}:${ss}`;
+        if (s === 0) {
+            mostrarGabarito();
+            document.getElementById('score-title').innerText += ' (tempo esgotado)';
         }
+    };
+    relogio = setInterval(atualizar, 500);
+    atualizar();
+}
+
+function sair(destino) {
+    if (1) {
+        window.location.href = destino;
+    }
+}
 
 function embaralhar(array) {
     const copia = [...array];
@@ -67,7 +67,6 @@ function iniciar(categoria) {
     iniciarTempo(questoes.length);
 }
 
-// 3 nomes errados, de preferência da mesma categoria da placa
 function alternativas(placa) {
     const erradas = embaralhar([...new Set(
         PLACAS.filter(p => p.categoria === placa.categoria && p.nome !== placa.nome).map(p => p.nome)
