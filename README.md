@@ -1,6 +1,6 @@
 # Detran — Simulador de Prova Teórica
 
-Plataforma web estática em HTML, CSS e JavaScript voltada à preparação para a prova teórica do Detran, com trilhas por nível, estudo modular (Módulos 1 a 4), simulado completo, quiz de placas por categoria, cronômetro por rodada e gabarito comentado[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9].
+Plataforma voltada à preparação para a prova teórica do Detran, com trilhas por nível, estudo modular (Módulos 1 a 4), simulado completo, quiz de placas por categoria, cronômetro por rodada e gabarito comentado[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9].
 
 ## Funcionalidades
 
