@@ -1,5 +1,6 @@
 # Detran — Simulador de Prova Teórica
 
+<img src="docs/prints/index-1.png" alt="Tela inicial" width="420">
 Plataforma voltada à preparação para a prova teórica do Detran, com trilhas por nível, estudo modular (Módulos 1 a 4), simulado completo, quiz de placas por categoria, cronômetro por rodada e gabarito comentado[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9].
 
 ## Funcionalidades
@@ -14,8 +15,7 @@ Plataforma voltada à preparação para a prova teórica do Detran, com trilhas 
 
 | Tela | Captura | O que destacar |
 | :--- | :--- | :--- |
-| **Início (`index.html`)** | `docs/prints/home.png` | Proposta principal e os 4 botões de etapa de estudo |
-| **Módulos (`beginner.html`)** | `docs/prints/modulos.png` | Escolha entre os Módulos 1 a 4[cite: 2, 6] |
-| **Questões (`questions.html`)** | `docs/prints/questoes.png` | Contador, cronômetro, badge de nível e alternativas[cite: 3, 9] |
-| **Quiz de placas (`placas.html`)** | `docs/prints/placas.png` | Seleção por categoria e imagem da placa[cite: 4, 8] |
-| **Gabarito / Resultados** | `docs/prints/gabarito.png` | Resumo de acertos, respostas e comentários[cite: 3, 4, 5, 8, 9] |
+| **Início (parte 1)** | ![Início 1](docs/prints/index-1.png) | Cabeçalho, logo e proposta principal |
+| **Início (parte 2)** | ![Início 2](docs/prints/index-2.png) | Botões de etapa de estudo e rodapé |
+| **Módulos** | ![Módulos](docs/prints/begginer.png) | Escolha entre os Módulos 1 a 4 |
+| **Quiz de placas** | ![Quiz de placas](docs/prints/placas.png) | Categorias e exibição da placa |
