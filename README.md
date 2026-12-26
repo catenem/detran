@@ -19,27 +19,3 @@ Plataforma voltada à preparação para a prova teórica do Detran, com trilhas 
 | **Questões (`questions.html`)** | `docs/prints/questoes.png` | Contador, cronômetro, badge de nível e alternativas[cite: 3, 9] |
 | **Quiz de placas (`placas.html`)** | `docs/prints/placas.png` | Seleção por categoria e imagem da placa[cite: 4, 8] |
 | **Gabarito / Resultados** | `docs/prints/gabarito.png` | Resumo de acertos, respostas e comentários[cite: 3, 4, 5, 8, 9] |
-
-## Estrutura de pastas
-
-```text
-.
-├── index.html
-├── pages/
-│   ├── beginner.html
-│   ├── placas.html
-│   └── questions.html
-├── assets/
-│   ├── css/
-│   │   └── style.css
-│   ├── img/
-│   │   ├── logo.png
-│   │   └── placas/
-│   └── js/
-│       ├── beginner.js
-│       ├── index.js
-│       ├── placas-dados.js
-│       ├── placas.js
-│       └── questions.js
-└── data/
-    └── questoes_formatadas.json
