@@ -1,6 +1,6 @@
 # Detran — Simulador de Prova Teórica
 
-<img src="docs/prints/index-1.png" alt="Tela inicial" width="420">
+<img src="docs/prints/index-1.png" alt="Tela inicial" width="100%">
 Plataforma voltada à preparação para a prova teórica do Detran, com trilhas por nível, estudo modular (Módulos 1 a 4), simulado completo, quiz de placas por categoria, cronômetro por rodada e gabarito comentado[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9].
 
 ## Funcionalidades
@@ -15,7 +15,6 @@ Plataforma voltada à preparação para a prova teórica do Detran, com trilhas 
 
 | Tela | Captura | O que destacar |
 | :--- | :--- | :--- |
-| **Início (parte 1)** | ![Início 1](docs/prints/index-1.png) | Cabeçalho, logo e proposta principal |
 | **Início (parte 2)** | ![Início 2](docs/prints/index-2.png) | Botões de etapa de estudo e rodapé |
 | **Módulos** | ![Módulos](docs/prints/begginer.png) | Escolha entre os Módulos 1 a 4 |
 | **Quiz de placas** | ![Quiz de placas](docs/prints/placas.png) | Categorias e exibição da placa |
