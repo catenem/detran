@@ -15,6 +15,6 @@ Plataforma voltada à preparação para a prova teórica do Detran, com trilhas 
 
 | Tela | Captura | O que destacar |
 | :--- | :--- | :--- |
-| **Início (parte 2)** | ![Início 2](docs/prints/index-2.png) | Botões de etapa de estudo e rodapé |
-| **Módulos** | ![Módulos](docs/prints/begginer.png) | Escolha entre os Módulos 1 a 4 |
-| **Quiz de placas** | ![Quiz de placas](docs/prints/placas.png) | Categorias e exibição da placa |
+| **Início (parte 2)** | ![Início 2](docs/prints/index-2.png) | Botões de etapa de estudo |
+| **Módulos** | ![Módulos](docs/prints/begginer.png) | Quiz do banco de quesões |
+| **Quiz de placas** | ![Quiz de placas](docs/prints/placas.png) | Quiz de placas de trânsito |
